@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2432
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitypublicrelationsisco2432.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2432")
+  (:iri-base "https://itonami.cloud/ns/community-public-relations-isco-2432#")
+
+  (class :community-public-relations-isco-2432/PressRelease
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-relations-isco-2432/DomainGovernedArtifact])
+    (:primary-key :community-public-relations-isco-2432/releaseId)
+    (:required [:community-public-relations-isco-2432/releaseId :community-public-relations-isco-2432/headline :community-public-relations-isco-2432/bodyText :community-public-relations-isco-2432/embargoLiftDay :community-public-relations-isco-2432/proposedAsOfDay :community-public-relations-isco-2432/isEmbargoCompliant :community-public-relations-isco-2432/scenarioId])
+    (:invariant "proposedAsOfDay must be greater than or equal to embargoLiftDay; violation triggers automatic refusal.")
+    (:meaning "Hard invariant enforcing that proposedAsOfDay >= embargoLiftDay on every PressRelease."))
+
+  (class :community-public-relations-isco-2432/AttributionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-relations-isco-2432/DomainGovernedArtifact])
+    (:primary-key :community-public-relations-isco-2432/attributionId)
+    (:required [:community-public-relations-isco-2432/attributionId :community-public-relations-isco-2432/sourceReference :community-public-relations-isco-2432/claimText :community-public-relations-isco-2432/verificationStatus :community-public-relations-isco-2432/verifiedAt :community-public-relations-isco-2432/releaseId])
+    (:invariant "No PressRelease may proceed to commit phase without all attributionRecords having verificationStatus equal to verified.")
+    (:meaning "Ensures every claim in a PressRelease has at least one linked AttributionRecord with verified status."))
+
+  (class :community-public-relations-isco-2432/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-relations-isco-2432/DomainGovernedArtifact])
+    (:primary-key :community-public-relations-isco-2432/decisionId)
+    (:required [:community-public-relations-isco-2432/decisionId :community-public-relations-isco-2432/outcome :community-public-relations-isco-2432/rationale :community-public-relations-isco-2432/humanApprovalRequired :community-public-relations-isco-2432/decidedAt :community-public-relations-isco-2432/releaseId])
+    (:invariant "If any invariant check fails, the governor must output refuse; no override path exists.")
+    (:meaning "The langgraph governor node that enforces refusal paths when invariants are violated."))
+
+  (class :community-public-relations-isco-2432/PipelinePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-relations-isco-2432/DomainGovernedArtifact])
+    (:primary-key :community-public-relations-isco-2432/phaseId)
+    (:required [:community-public-relations-isco-2432/phaseId :community-public-relations-isco-2432/phaseName :community-public-relations-isco-2432/sequenceOrder :community-public-relations-isco-2432/isActive :community-public-relations-isco-2432/startedAt :community-public-relations-isco-2432/decisionId])
+    (:invariant "isImmutable must always be true; any mutation attempt is rejected at the ontology layer.")
+    (:meaning "Guarantees that AuditLedgerEntry records are append-only and cannot be modified."))
+
+  (class :community-public-relations-isco-2432/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-relations-isco-2432/DomainGovernedArtifact])
+    (:primary-key :community-public-relations-isco-2432/ledgerEntryId)
+    (:required [:community-public-relations-isco-2432/ledgerEntryId :community-public-relations-isco-2432/actionType :community-public-relations-isco-2432/actorIdentity :community-public-relations-isco-2432/recordedAt :community-public-relations-isco-2432/isImmutable :community-public-relations-isco-2432/phaseId])
+    (:invariant "When humanApprovalRequired is true on a GovernanceDecision, the pipeline must pause until explicit human sign-off.")
+    (:meaning "Langgraph interrupt point requiring human approval before commit decisions are finalized."))
+
+  (class :community-public-relations-isco-2432/SimulationScenario
+    (:extends [:kotoba/Resource])
+    (:implements [:community-public-relations-isco-2432/DomainGovernedArtifact])
+    (:primary-key :community-public-relations-isco-2432/scenarioId)
+    (:required [:community-public-relations-isco-2432/scenarioId :community-public-relations-isco-2432/scenarioDescription :community-public-relations-isco-2432/expectedOutcome :community-public-relations-isco-2432/isRefusalCase :community-public-relations-isco-2432/lastRunAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governed-scenario test case used in the sim harness for refusal and compliance validation."))
+
+  (relation :community-public-relations-isco-2432/releaseHasAttribution
+    (:from :community-public-relations-isco-2432/PressRelease)
+    (:to :community-public-relations-isco-2432/AttributionRecord)
+    (:foreign-key :community-public-relations-isco-2432/releaseId))
+
+  (relation :community-public-relations-isco-2432/releaseTriggersDecision
+    (:from :community-public-relations-isco-2432/PressRelease)
+    (:to :community-public-relations-isco-2432/GovernanceDecision)
+    (:foreign-key :community-public-relations-isco-2432/releaseId))
+
+  (relation :community-public-relations-isco-2432/decisionExecutedInPhase
+    (:from :community-public-relations-isco-2432/GovernanceDecision)
+    (:to :community-public-relations-isco-2432/PipelinePhase)
+    (:foreign-key :community-public-relations-isco-2432/decisionId))
+
+  (relation :community-public-relations-isco-2432/phaseRecordedInLedger
+    (:from :community-public-relations-isco-2432/PipelinePhase)
+    (:to :community-public-relations-isco-2432/AuditLedgerEntry)
+    (:foreign-key :community-public-relations-isco-2432/phaseId))
+
+  (relation :community-public-relations-isco-2432/scenarioValidatesRelease
+    (:from :community-public-relations-isco-2432/SimulationScenario)
+    (:to :community-public-relations-isco-2432/PressRelease)
+    (:foreign-key :community-public-relations-isco-2432/scenarioId))
+
+  (action :community-public-relations-isco-2432/register-press-release
+    (:target :community-public-relations-isco-2432/PressRelease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new press release with embargo date and initial attribution requirements."))
+
+  (action :community-public-relations-isco-2432/verify-attribution
+    (:target :community-public-relations-isco-2432/AttributionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an attribution record as verified or rejected with timestamp."))
+
+  (action :community-public-relations-isco-2432/govern-decision
+    (:target :community-public-relations-isco-2432/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a commit, hold, or refuse decision through the governor node."))
+
+  (action :community-public-relations-isco-2432/advance-pipeline-phase
+    (:target :community-public-relations-isco-2432/PipelinePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the langgraph StateGraph to the next phase in the sequence."))
+
+  (action :community-public-relations-isco-2432/append-audit-entry
+    (:target :community-public-relations-isco-2432/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger for traceability."))
+
+  (action :community-public-relations-isco-2432/run-simulation-scenario
+    (:target :community-public-relations-isco-2432/SimulationScenario)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a governed-scenario test case and records the outcome."))
+
+)
