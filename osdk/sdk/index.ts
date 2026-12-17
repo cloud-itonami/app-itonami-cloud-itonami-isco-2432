@@ -1,23 +1,16 @@
-export {
-  advancePipelinePhase,
-  appendAuditEntry,
-  governDecision,
-  registerPressRelease,
-  runSimulationScenario,
-  verifyAttribution,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AttributionRecord,
-  AuditLedgerEntry,
-  GovernanceDecision,
-  PipelinePhase,
-  PressRelease,
-  SimulationScenario,
+  RepositoryAnchor,
+  Isco2432ConceptNode,
+  Isco2432CrosswalkEdge,
+  Isco2432Receipt,
+  Isco2432SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

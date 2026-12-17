@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AttributionRecord } from './AttributionRecord.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
-import type { SimulationScenario } from './SimulationScenario.js';
+import type { Isco2432SchemeEntry } from './Isco2432SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PressRelease {
+export namespace Isco2432Receipt {
   export type PropertyKeys =
-    | 'bodyText'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'embargoLiftDay'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headline'
-    | 'isEmbargoCompliant'
-    | 'proposedAsOfDay'
-    | 'releaseId'
-    | 'scenarioId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly attributionRecords: AttributionRecord.ObjectSet;
-    readonly governanceDecisions: GovernanceDecision.ObjectSet;
-    readonly testScenario: $SingleLinkAccessor<SimulationScenario>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2432SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BodyText'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bodyText: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +58,6 @@ export namespace PressRelease {
     /**
      *   property status: active
      *
-     *   display name: 'EmbargoLiftDay'
-     */
-    readonly embargoLiftDay: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,33 +70,39 @@ export namespace PressRelease {
     /**
      *   property status: active
      *
-     *   display name: 'Headline'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly headline: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEmbargoCompliant'
+     *   display name: 'ReceiptId'
      */
-    readonly isEmbargoCompliant: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAsOfDay'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedAsOfDay: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseId'
+     *   display name: 'RootCid'
      */
-    readonly releaseId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scenarioId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace PressRelease {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PressRelease, PressRelease.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2432Receipt, Isco2432Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressRelease.Props = keyof PressRelease.Props,
-  > = $Osdk.Instance<PressRelease, OPTIONS, K>;
+    K extends keyof Isco2432Receipt.Props = keyof Isco2432Receipt.Props,
+  > = $Osdk.Instance<Isco2432Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressRelease.Props = keyof PressRelease.Props,
+    K extends keyof Isco2432Receipt.Props = keyof Isco2432Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PressRelease extends $ObjectTypeDefinition {
+export interface Isco2432Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PressRelease';
-  primaryKeyApiName: 'releaseId';
+  apiName: 'Isco2432Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PressRelease.ObjectSet;
-    props: PressRelease.Props;
-    linksType: PressRelease.Links;
-    strictProps: PressRelease.StrictProps;
-    requiredProps: 'releaseId';
-    apiName: 'PressRelease';
-    description: 'A public-facing press release artifact governed by embargo and attribution invariants.';
-    displayName: 'Press Release';
+    objectSet: Isco2432Receipt.ObjectSet;
+    props: Isco2432Receipt.Props;
+    linksType: Isco2432Receipt.Links;
+    strictProps: Isco2432Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2432Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2432.';
+    displayName: 'ISCO-2432 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface PressRelease extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attributionRecords: $ObjectMetadata.Link<AttributionRecord, true>;
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, true>;
-      testScenario: $ObjectMetadata.Link<SimulationScenario, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2432SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'releaseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BodyText'
+       *   display name: 'CanonicalTargetId'
        */
-      bodyText: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface PressRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmbargoLiftDay'
-       */
-      embargoLiftDay: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,33 +205,39 @@ export interface PressRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Headline'
+       *   display name: 'OntologyVerificationState'
        */
-      headline: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEmbargoCompliant'
+       *   display name: 'ReceiptId'
        */
-      isEmbargoCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAsOfDay'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedAsOfDay: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseId'
+       *   display name: 'RootCid'
        */
-      releaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioId'
+       *   display name: 'SchemeEntryId'
        */
-      scenarioId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface PressRelease extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PressRelease';
+    rid: 'ri.Isco2432Receipt';
     status: 'ACTIVE';
-    titleProperty: 'releaseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PressRelease = {
+export const Isco2432Receipt = {
   type: 'object',
-  apiName: 'PressRelease',
+  apiName: 'Isco2432Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'releaseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PressRelease',
+    rid: 'ri.Isco2432Receipt',
   },
-} satisfies PressRelease & { internalDoNotUseMetadata: { rid: string } } as PressRelease;
+} satisfies Isco2432Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2432Receipt;
