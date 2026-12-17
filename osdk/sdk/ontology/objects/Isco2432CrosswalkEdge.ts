@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco2432ConceptNode } from './Isco2432ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PipelinePhase {
+export namespace Isco2432CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'phaseId'
-    | 'phaseName'
-    | 'sequenceOrder'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingDecision: $SingleLinkAccessor<GovernanceDecision>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2432ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,9 +58,9 @@ export namespace PipelinePhase {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace PipelinePhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PipelinePhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PipelinePhase, PipelinePhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2432CrosswalkEdge, Isco2432CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PipelinePhase.Props = keyof PipelinePhase.Props,
-  > = $Osdk.Instance<PipelinePhase, OPTIONS, K>;
+    K extends keyof Isco2432CrosswalkEdge.Props = keyof Isco2432CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2432CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PipelinePhase.Props = keyof PipelinePhase.Props,
+    K extends keyof Isco2432CrosswalkEdge.Props = keyof Isco2432CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PipelinePhase extends $ObjectTypeDefinition {
+export interface Isco2432CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PipelinePhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isco2432CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PipelinePhase.ObjectSet;
-    props: PipelinePhase.Props;
-    linksType: PipelinePhase.Links;
-    strictProps: PipelinePhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'PipelinePhase';
-    description: 'A phase in the langgraph StateGraph: intake, advise, govern, decide, commit, or hold.';
-    displayName: 'Pipeline Phase';
+    objectSet: Isco2432CrosswalkEdge.ObjectSet;
+    props: Isco2432CrosswalkEdge.Props;
+    linksType: Isco2432CrosswalkEdge.Links;
+    strictProps: Isco2432CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2432CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2432 concepts to external registries.';
+    displayName: 'ISCO-2432 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface PipelinePhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingDecision: $ObjectMetadata.Link<GovernanceDecision, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco2432ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,9 +193,9 @@ export interface PipelinePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface PipelinePhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'TargetConceptCode'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PipelinePhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PipelinePhase';
+    rid: 'ri.Isco2432CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PipelinePhase = {
+export const Isco2432CrosswalkEdge = {
   type: 'object',
-  apiName: 'PipelinePhase',
+  apiName: 'Isco2432CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PipelinePhase',
+    rid: 'ri.Isco2432CrosswalkEdge',
   },
-} satisfies PipelinePhase & { internalDoNotUseMetadata: { rid: string } } as PipelinePhase;
+} satisfies Isco2432CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2432CrosswalkEdge;
